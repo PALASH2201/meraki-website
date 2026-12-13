@@ -1,0 +1,186 @@
+═══════════════════════════════════════════════════════════════════
+   MERAKI WEBSITE - QUICK DEPLOYMENT COMMANDS
+═══════════════════════════════════════════════════════════════════
+
+✅ STATUS: Git repository initialized locally
+📍 LOCATION: d:\Meraki
+🎯 GOAL: Push to GitHub → Deploy to Vercel → Map Domain
+
+═══════════════════════════════════════════════════════════════════
+   STEP 1: CREATE GITHUB REPOSITORY (Web Browser)
+═══════════════════════════════════════════════════════════════════
+
+1. Go to: https://github.com/new
+
+2. Fill in:
+   Repository name: meraki-website
+   Description: Meraki Consulting Engineers & Meraki Frames
+   Visibility: Private (or Public)
+   
+3. DON'T check "Add README"
+
+4. Click "Create repository"
+
+5. COPY the commands shown under "push an existing repository"
+
+═══════════════════════════════════════════════════════════════════
+   STEP 2: PUSH CODE TO GITHUB (Command Prompt)
+═══════════════════════════════════════════════════════════════════
+
+Open Command Prompt and run THESE COMMANDS:
+
+-------------------------------------------------------------------
+cd d:\Meraki
+-------------------------------------------------------------------
+
+-------------------------------------------------------------------
+git branch -M main
+-------------------------------------------------------------------
+
+-------------------------------------------------------------------
+git remote add origin https://github.com/YOUR-USERNAME/meraki-website.git
+-------------------------------------------------------------------
+⚠️ REPLACE "YOUR-USERNAME" with your actual GitHub username!
+
+-------------------------------------------------------------------
+git push -u origin main
+-------------------------------------------------------------------
+
+When prompted:
+- Enter GitHub username
+- Enter GitHub password (or Personal Access Token)
+
+✅ SUCCESS: You should see "Branch 'main' set up to track remote branch 'main'"
+
+═══════════════════════════════════════════════════════════════════
+   STEP 3: DEPLOY TO VERCEL (Web Browser)
+═══════════════════════════════════════════════════════════════════
+
+1. Go to: https://vercel.com/signup
+
+2. Click "Continue with GitHub"
+
+3. Authorize Vercel
+
+4. Click "Add New..." → "Project"
+
+5. Find "meraki-website" and click "Import"
+
+6. Settings will auto-fill:
+   Framework: Vite ✓
+   Build Command: npm run build ✓
+   Output Directory: dist ✓
+
+7. Click "Deploy"
+
+8. Wait 2-3 minutes
+
+✅ SUCCESS: Your site is live at https://meraki-website-xyz.vercel.app
+
+═══════════════════════════════════════════════════════════════════
+   STEP 4: MAP YOUR CUSTOM DOMAIN (Vercel Dashboard)
+═══════════════════════════════════════════════════════════════════
+
+A. IN VERCEL:
+   1. Click "Settings" tab
+   2. Click "Domains"
+   3. Enter your domain (e.g., merakiengineers.com)
+   4. Click "Add"
+   5. Vercel shows DNS records to add
+
+B. IN YOUR DOMAIN REGISTRAR (GoDaddy/Namecheap/etc):
+   
+   Add these DNS records:
+   
+   Record 1:
+   ---------
+   Type:  A
+   Name:  @ (or leave blank)
+   Value: 76.76.21.21
+   TTL:   3600
+   
+   Record 2:
+   ---------
+   Type:  CNAME
+   Name:  www
+   Value: cname.vercel-dns.com
+   TTL:   3600
+
+C. WAIT 10-60 minutes for DNS to propagate
+
+✅ SUCCESS: Your domain shows ✅ in Vercel and site loads at your domain
+
+═══════════════════════════════════════════════════════════════════
+   FUTURE UPDATES (How to Update Your Website)
+═══════════════════════════════════════════════════════════════════
+
+Whenever you want to update content:
+
+1. Edit files in: d:\Meraki\src\data\siteData.ts
+
+2. Test locally (optional):
+   -------------------------------------------------------------------
+   cd d:\Meraki
+   npm run dev
+   -------------------------------------------------------------------
+   Open: http://localhost:5173
+
+3. Commit and push:
+   -------------------------------------------------------------------
+   cd d:\Meraki
+   git add .
+   git commit -m "Updated contact info"
+   git push
+   -------------------------------------------------------------------
+
+4. Vercel auto-deploys in 2-3 minutes!
+
+═══════════════════════════════════════════════════════════════════
+   QUICK REFERENCE
+═══════════════════════════════════════════════════════════════════
+
+Your Contact Info (Already Configured):
+  Email: merakicengg@gmail.com
+  Phone: +91 9892393351
+  WhatsApp: 919892393351 (correct format for API)
+
+Important URLs:
+  GitHub: https://github.com/YOUR-USERNAME/meraki-website
+  Vercel: https://vercel.com/dashboard
+  Your Site: https://your-domain.com
+
+Important Files:
+  Content: d:\Meraki\src\data\siteData.ts
+  Images: d:\Meraki\public\images\
+  
+Documentation:
+  Complete Guide: d:\Meraki\DEPLOYMENT-GUIDE.md
+  Content Updates: d:\Meraki\QUICKSTART.md
+  Technical Docs: d:\Meraki\README.md
+
+═══════════════════════════════════════════════════════════════════
+   TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════
+
+Error: "Authentication failed" when pushing to GitHub
+Fix: Create Personal Access Token at https://github.com/settings/tokens
+     Use token as password
+
+Error: "Build failed" on Vercel
+Fix: Run "npm install" then "npm run build" locally
+     If it works locally, push again
+
+Error: Domain not working
+Fix: Double-check DNS records match exactly what Vercel shows
+     Wait up to 24 hours for DNS propagation
+
+Error: WhatsApp not opening
+Fix: Verify whatsappNumber is 919892393351 (no spaces, no +)
+
+═══════════════════════════════════════════════════════════════════
+
+🎉 That's it! Follow the steps above and your website will be live!
+
+Need detailed explanations? Read: DEPLOYMENT-GUIDE.md
+
+═══════════════════════════════════════════════════════════════════
